@@ -1,0 +1,28 @@
+<%- include("partials/header") %>
+<div class="page-wrapper">
+  <div class="main-content d-flex align-items-center justify-content-center">
+    <div class="container py-5">
+      <div class="bg-white bg-opacity-10 backdrop-blur rounded-4 p-5 shadow-lg">
+        <h2 class="fw-bold mb-4 text-start"><%= title %></h2>
+        <div class="row justify-content-start g-4 text-start">
+          <% forms.forEach((form, formIndex) => { %>
+          <div class="col-md-6 col-lg-4 d-flex justify-content-center">
+            <a href="<%= form.url %>" class="text-decoration-none w-100">
+              <div
+                class="card shadow-sm p-4 h-100 mx-auto"
+                style="max-width: 350px"
+              >
+                <h5 class="text-primary text-start"><%= form.title %></h5>
+                <p class="text-muted small text-start">
+                  <%= form.description %>
+                </p>
+              </div>
+            </a>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <%- include("partials/footer") %>
+</div>

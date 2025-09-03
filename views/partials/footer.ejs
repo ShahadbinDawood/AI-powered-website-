@@ -1,0 +1,50 @@
+<!-- views/partials/footer.ejs -->
+    <!-- Footer -->
+    <footer class="footer bg-transparent text-light py-4 ">
+        <div class="container">
+           <div class="row">
+      <div class="col-12 text-center">
+        <p class="mb-0">
+          إخلاء مسؤولية: هذه الأداة هي للمساعدة في صياغة المطالبات فقط. المخرجات الناتجة من نماذج الذكاء الاصطناعي يجب أن تخضع دائمًا لمراجعة وتدقيق قانوني بشري متخصص قبل أي استخدام فعلي.
+        </p>
+      </div>
+    </div>
+            
+            <!-- Copyright -->
+            <hr class="my-3 border-secondary">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">
+                        © <%= currentYear %> جميع الحقوق محفوظة
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+
+    <script>
+VANTA.GLOBE({
+  el: "#vanta-globe",
+  mouseControls: true,
+  touchControls: true,
+  gyroControls: false,
+  minHeight: 200.00,
+  minWidth: 200.00,
+  scale: 1.00,
+  scaleMobile: 1.00,
+  color: 0x0,
+  color2: 0x9d0000,
+  size: 1.30,
+  backgroundAlpha: 0.0 // شفافية كاملة
+})
+
+    </script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="/js/main.js"></script>
+</body>
+</html>
