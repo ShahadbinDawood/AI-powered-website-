@@ -1,43 +1,49 @@
 require("dotenv").config();
 const express = require("express");
 const path = require("path");
-const { GoogleGenerativeAI } = require("@google/generative-ai");
+const { OpenAI } = require("openai"); // Import OpenAI
 const rateLimit = require("express-rate-limit");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+const OPENAI_API_KEY = process.env.OPENAI_API_KEY; // Use OpenAI API Key
+
 // إعدادات Express
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(express.static(path.join(__dirname, "public")));
 
-if (!GEMINI_API_KEY) {
+if (!OPENAI_API_KEY) {
+  // Check OpenAI API Key
   throw new Error(
-    "⚠️ Gemini API key is missing. ضع GEMINI_API_KEY في ملف .env"
+    "⚠️ OpenAI API key is missing. ضع OPENAI_API_KEY في ملف .env"
   );
 }
-const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
-const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
 
-app.get("/test-gemini", async (req, res) => {
+const openai = new OpenAI({ apiKey: OPENAI_API_KEY }); // Initialize OpenAI
+
+app.get("/test-openai", async (req, res) => {
   try {
-    // السؤال الذي تريد إرساله إلى Gemini
+    // Question to send to OpenAI
     const prompt = "اكتب لي نكتة قصيرة عن البرمجة";
 
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const text = response.text();
+    const completion = await openai.completions.create({
+      engine: "davinci", // Or another suitable engine
+      prompt: prompt,
+      max_tokens: 60, // Adjust as needed
+    });
 
-    // إرسال إجابة Gemini إلى المتصفح
+    const text = completion.choices[0].text;
+
+    // Send OpenAI's response to the browser
     res.send(text);
   } catch (error) {
-    console.error(error); // طباعة الخطأ في الـ terminal
-    res.status(500).send("حدث خطأ أثناء الاتصال بـ Gemini API");
+    console.error(error); // Print the error in the terminal
+    res.status(500).send("حدث خطأ أثناء الاتصال بـ OpenAI API");
   }
 });
 
-// بيانات القائمة الديناميكية
+// Dynamic menu data
 const navigationItems = [
   {
     title: "صياغة العقود والاتفاقيات",
@@ -563,14 +569,15 @@ function fillTemplate(template, formData) {
   return filled;
 }
 
-// Helper function to interact with Gemini AI
 async function getAIResult(prompt) {
   try {
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    return response.text();
+    const response = await openai.responses.create({
+      model: "gpt-4o-mini",
+      input: prompt,
+    });
+    return response.output_text;
   } catch (error) {
-    console.error("Gemini error:", error);
+    console.error("OpenAI error:", error);
     return "حدث خطأ أثناء معالجة الطلب.";
   }
 }
@@ -596,13 +603,14 @@ Object.keys(servicesData).forEach((serviceKey) => {
       // استبدال المتغيرات في القالب
       if (template) {
         template = fillTemplate(template, formData);
-        // استخدام Google Generative AI (Gemini)
+        // استخدام OpenAI
         const aiResult = await getAIResult(template);
         res.render("result", {
           title: form.title,
           formData: formData,
           template: template,
           aiResult: aiResult,
+          backUrl: form.url,
         });
       } else {
         res.render("result", {

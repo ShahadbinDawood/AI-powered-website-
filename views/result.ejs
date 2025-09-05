@@ -5,47 +5,17 @@
       <div class="bg-white bg-opacity-10 backdrop-blur rounded-4 p-5 shadow-lg">
         <h2 class="fw-bold mb-4 text-center">النتيجة</h2>
 
-        <% if (typeof formData === 'object' && formData !== null) { %>
-        <!-- إذا كانت البيانات المدخلة عبارة عن كائن -->
-        <div class="row">
-          <div class="col-12">
-            <div class="card p-4 mb-4">
-              <h5 class="card-title mb-3">البيانات المدخلة:</h5>
-              <div class="table-responsive">
-                <table class="table table-bordered">
-                  <tbody>
-                    <% Object.entries(formData).forEach(([key, value]) => { %>
-                    <tr>
-                      <th class="bg-light" style="width: 30%"><%= key %></th>
-                      <td><%= value %></td>
-                    </tr>
-                    <% }) %>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-        <% } %> <% if (template) { %>
-        <!-- إذا كان هناك قالب -->
-        <div class="card p-4 mb-4">
-          <h5 class="card-title mb-3">القالب المستخدم:</h5>
-          <div class="bg-light p-3 rounded">
-            <pre style="white-space: pre-wrap; direction: rtl" class="mb-0">
-<%= template %></pre
-            >
-          </div>
-        </div>
-        <% } %> <% if (aiResult) { %>
+        <% if (aiResult) { %>
         <!-- إذا كان هناك رد من الذكاء الاصطناعي -->
-        <div class="card p-4 mb-4">
-          <h5 class="card-title mb-3">رد الذكاء الاصطناعي:</h5>
+        <div class="card p-4 mb-4" style="max-height: 600px; overflow-y: auto">
           <div class="bg-light p-3 rounded">
             <pre style="white-space: pre-wrap; direction: rtl" class="mb-0">
-<%= aiResult %></pre
+      <%= aiResult %>
+    </pre
             >
           </div>
         </div>
+
         <% } else { %>
         <div class="alert alert-warning" role="alert">
           لم يتم الحصول على رد من الذكاء الاصطناعي.
@@ -54,7 +24,7 @@
 
         <!-- زر الرجوع -->
         <div class="text-center mt-4">
-          <a href="javascript:history.back()" class="btn btn-primary">
+          <a href="<%= backUrl %>" class="btn btn-dark">
             <i class="fas fa-arrow-right me-2"></i> رجوع
           </a>
         </div>
@@ -63,18 +33,3 @@
   </div>
   <%- include('partials/footer') %>
 </div>
-
-<style>
-  pre {
-    font-family: "Amiri", serif;
-    font-size: 1.1rem;
-    line-height: 1.8;
-  }
-  .table th {
-    font-weight: bold;
-    background-color: rgba(0, 0, 0, 0.05);
-  }
-  .table td {
-    white-space: pre-wrap;
-  }
-</style>
