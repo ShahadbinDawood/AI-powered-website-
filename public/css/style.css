@@ -1,5 +1,8 @@
 /* إعدادات عامة */
-
+html {
+  overflow: hidden;
+  scroll-behavior: smooth;
+}
 body {
   font-family: "Amiri", serif;
   font-weight: 400;
@@ -16,6 +19,15 @@ body {
     #81ace4 60%,
     #ffffff 100%
   );
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  background-attachment: fixed;
+  background-size: 100% 100vh;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
 }
 
 h1,
@@ -127,7 +139,6 @@ h6 {
   color: #007bff !important;
 }
 
-/* Responsive Design */
 @media (max-width: 768px) {
   .hero-section {
     padding: 3rem 0;
@@ -149,7 +160,6 @@ h6 {
   }
 }
 
-/* تحسينات إضافية */
 .min-vh-75 {
   min-height: 75vh;
 }
@@ -158,7 +168,6 @@ h6 {
   box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
 }
 
-/* تأثيرات التحميل */
 .fade-in {
   animation: fadeIn 0.8s ease-in;
 }
@@ -172,7 +181,6 @@ h6 {
   }
 }
 
-/* Responsive للخدمات */
 @media (max-width: 768px) {
   .service-hero {
     text-align: center;
@@ -202,7 +210,6 @@ footer {
   z-index: 10;
 }
 
-/* إضافة هذه الأنماط */
 html,
 body {
   height: 100%;
@@ -229,10 +236,9 @@ body {
   margin-top: auto;
 }
 
-/* تحسينات إضافية */
 .card {
   transition: transform 0.2s ease-in-out;
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.589);
 }
 
 .card:hover {
@@ -261,4 +267,33 @@ pre {
 }
 .table td {
   white-space: pre-wrap;
+}
+
+/* للشاشات الصغيرة (أقل من 480px) */
+@media screen and (max-width: 480px) {
+  .container {
+    padding: 10px 5px;
+    width: 100% !important;
+  }
+
+  /* تصغير الخط */
+  body {
+    font-size: 14px;
+  }
+}
+
+/* للشاشات المتوسطة (481px - 768px) */
+@media screen and (max-width: 768px) {
+  .row {
+    flex-direction: column;
+  }
+}
+
+.header-title {
+  font-size: 2.5rem; /* أو أي حجم تريده للديسكتوب */
+}
+@media screen and (max-width: 768px) {
+  .header-title {
+    font-size: 1.5rem !important; /* حجم أصغر للموبايل */
+  }
 }
